@@ -1,0 +1,79 @@
+import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Plus, ArrowRight } from 'lucide-react';
+import { services } from '@/data/services';
+import { useImageReveal, useRevealOnScroll } from '@/hooks/animations';
+
+export default function ServicesSection() {
+  const ref = useRef<HTMLElement>(null);
+  const [active, setActive] = useState<string | null>(null);
+  useRevealOnScroll(ref);
+  useImageReveal(ref);
+
+  const activeService = services.find((s) => s.id === active);
+
+  return (
+    <section ref={ref} className="bg-slate-dark py-section">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <p data-reveal className="eyebrow mb-5 flex items-center gap-3 text-accent">
+              <span className="inline-block h-px w-10 bg-current" />
+              Technical Expertise
+            </p>
+            <h2 data-reveal className="font-display text-display-lg text-paper">
+              WHAT WE ENGINEER <span className="text-accent">& INSTALL.</span>
+            </h2>
+          </div>
+          <Link data-reveal to="/services" className="group inline-flex items-center gap-2 text-sm font-semibold text-paper/70 transition-colors hover:text-accent">
+            All Services
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
+
+        <div className="mt-16 border-t border-paper/10">
+          {services.map((service) => (
+            <div
+              key={service.id}
+              data-reveal
+              className="group relative border-b border-paper/10"
+              onMouseEnter={() => setActive(service.id)}
+              onMouseLeave={() => setActive(null)}
+            >
+              <Link
+                to={`/services#${service.id}`}
+                className="flex items-center justify-between gap-6 py-8 transition-all duration-300 lg:py-10"
+              >
+                <div className="flex items-baseline gap-6 lg:gap-10">
+                  <span className="text-xs font-semibold text-accent">{service.index}</span>
+                  <div>
+                    <h3 className="font-display text-2xl font-bold tracking-tight text-paper transition-colors duration-300 group-hover:text-accent lg:text-4xl">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2 max-w-lg text-sm text-paper/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100 lg:hidden lg:group-hover:opacity-100">
+                      {service.short}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-6">
+                  <span className="hidden max-w-xs text-right text-sm text-paper/50 md:block">{service.short}</span>
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-paper/20 text-paper transition-all duration-300 group-hover:border-accent group-hover:bg-accent">
+                    <Plus className="h-5 w-5 transition-transform duration-300 group-hover:rotate-45" />
+                  </span>
+                </div>
+              </Link>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {activeService && (
+        <div className="pointer-events-none fixed bottom-10 right-10 z-30 hidden w-80 xl:block" aria-hidden="true">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-paper/20 shadow-2xl">
+            <img src={activeService.image} alt={activeService.imageAlt} className="h-full w-full object-cover" />
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

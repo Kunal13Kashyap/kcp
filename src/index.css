@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink font-body antialiased;
+  }
+
+  ::selection {
+    background: #3A8DCE;
+    color: #F4F3EF;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-eyebrow;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-3 rounded-lg px-7 py-4 text-sm font-semibold uppercase tracking-wider transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-paper hover:bg-accent-600;
+  }
+
+  .btn-outline-light {
+    @apply btn border border-paper/30 text-paper hover:bg-paper hover:text-ink;
+  }
+
+  .btn-outline-dark {
+    @apply btn border border-ink/25 text-ink hover:bg-ink hover:text-paper;
+  }
+
+  .field-input {
+    @apply w-full rounded-lg border border-ink/15 bg-paper-light px-4 py-3.5 text-ink placeholder:text-slate-grey/70 focus:border-accent focus:outline-none transition-colors;
+  }
+
+  .field-label {
+    @apply mb-2 block text-xs font-semibold uppercase tracking-eyebrow text-ink/60;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
