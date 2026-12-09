@@ -14,16 +14,16 @@ const navLinks = [
 export default function Footer() {
   return (
     <footer className="bg-ink-950 text-paper">
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-6 sm:py-16 lg:px-10 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3 sm:gap-4">
               <img
                 src="/assets/logo/logo.png"
                 alt="Kashyap Cooling Point logo"
-                className="h-16 w-auto object-contain"
+                className="h-12 w-auto shrink-0 object-contain sm:h-16"
               />
-              <div className="font-display text-2xl font-extrabold tracking-tight">
+              <div className="max-w-[190px] font-display text-lg font-extrabold leading-tight tracking-tight sm:max-w-none sm:text-2xl">
                 KASHYAP <span className="text-accent">COOLING POINT</span>
               </div>
             </div>
@@ -68,7 +68,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-paper/10 pt-8 md:flex-row md:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-5 border-t border-paper/10 pt-6 sm:mt-16 sm:gap-6 sm:pt-8 md:flex-row md:items-center">
           <p className="text-xs text-paper/40">
             © {new Date().getFullYear()} {company.name}. All rights reserved.
           </p>

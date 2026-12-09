@@ -23,7 +23,7 @@ export default function SelectedProjects() {
           </h2>
         </div>
 
-        <div className="mt-14 grid gap-8 md:grid-cols-2">
+        <div className="mt-10 grid gap-10 sm:mt-14 sm:gap-8 md:grid-cols-2">
           {selected.map((project, i) => (
             <div key={project.slug} data-reveal className={`group block ${i % 2 === 1 ? 'md:mt-12' : ''}`}>
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
@@ -35,7 +35,7 @@ export default function SelectedProjects() {
                 />
                 <div className="absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/20" />
               </div>
-              <div className="mt-5 flex items-start justify-between gap-4">
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                 <div>
                   <h3 className="font-display text-xl font-bold tracking-tight text-ink transition-colors group-hover:text-accent-600">
                     {project.title}
@@ -46,7 +46,7 @@ export default function SelectedProjects() {
                   </p>
                   <p className="mt-3 max-w-md text-sm leading-relaxed text-ink/60">{project.description}</p>
                 </div>
-                <span className="mt-1 shrink-0 text-xs font-semibold uppercase tracking-eyebrow text-accent-600">
+                <span className="shrink-0 text-xs font-semibold uppercase tracking-eyebrow text-accent-600 sm:mt-1">
                   {project.category}
                 </span>
               </div>

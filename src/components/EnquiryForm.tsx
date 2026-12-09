@@ -122,14 +122,14 @@ export default function EnquiryForm() {
       </div>
 
       {status === 'error' && (
-        <div className="flex items-start gap-3 border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div className="flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           {errorMessage || 'Something went wrong. Please try again.'}
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-6">
-        <button type="submit" disabled={status === 'loading'} className="btn-primary disabled:cursor-not-allowed disabled:opacity-60">
+      <div className="flex flex-col items-stretch gap-5 sm:flex-row sm:items-center sm:gap-6">
+        <button type="submit" disabled={status === 'loading'} className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
           {status === 'loading' ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -143,7 +143,7 @@ export default function EnquiryForm() {
           href={company.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-ink/60 transition-colors hover:text-accent"
+          className="inline-flex items-center justify-center gap-2 text-center text-sm font-semibold text-ink/60 transition-colors hover:text-accent sm:justify-start"
         >
           <MessageCircle className="h-4 w-4" />
           Or reach us on WhatsApp

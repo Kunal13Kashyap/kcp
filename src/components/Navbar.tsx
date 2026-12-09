@@ -70,16 +70,17 @@ export default function Navbar() {
           <a
             href="#home"
             onClick={(e) => handleClick(e, 'home')}
-            className="group flex items-baseline gap-2 text-paper"
+            className="group flex min-w-0 items-center gap-2 text-paper"
           >
             <img
               src="/assets/logo/logo.png"
               alt="Kashyap Cooling Point logo"
-              className="h-10 w-auto object-contain"
+              className="h-8 w-auto shrink-0 object-contain sm:h-10"
             />
-            <span className="font-display text-lg font-extrabold leading-none tracking-tight">KASHYAP</span>
-            <span className="font-display text-lg leading-none tracking-tight opacity-70">COOLING POINT</span>
-            <span className="ml-1 h-1.5 w-1.5 rounded-full bg-accent transition-transform duration-300 group-hover:scale-150" />
+            <span className="font-display text-sm font-extrabold leading-none tracking-tight sm:hidden">KCP</span>
+            <span className="hidden font-display text-lg font-extrabold leading-none tracking-tight sm:inline">KASHYAP</span>
+            <span className="hidden font-display text-lg leading-none tracking-tight opacity-70 sm:inline">COOLING POINT</span>
+            <span className="ml-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent transition-transform duration-300 group-hover:scale-150 sm:ml-1" />
           </a>
 
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
@@ -131,7 +132,7 @@ export default function Navbar() {
           open ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
       >
-        <div className="flex flex-1 flex-col justify-center gap-2 px-8 pt-20">
+        <div className="flex flex-1 flex-col justify-center gap-2 overflow-y-auto px-6 pb-10 pt-24 sm:px-8">
           {anchors.map((link, i) => (
             <div key={link.id} data-menu-item>
               <a
@@ -140,7 +141,7 @@ export default function Navbar() {
                 className="group flex items-baseline gap-4 border-b border-paper/10 py-4"
               >
                 <span className="text-xs font-semibold text-accent">0{i + 1}</span>
-                <span className="font-display text-4xl font-bold tracking-tight text-paper transition-colors group-hover:text-accent">
+                <span className="font-display text-3xl font-bold tracking-tight text-paper transition-colors group-hover:text-accent sm:text-4xl">
                   {link.label}
                 </span>
               </a>

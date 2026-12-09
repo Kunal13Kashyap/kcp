@@ -2,7 +2,6 @@ import { useRef } from 'react';
 import { MapPin, ArrowUpRight } from 'lucide-react';
 import SectionHeader from '@/components/SectionHeader';
 import { getProject } from '@/data/projects';
-import { useAnchorNav } from '@/hooks/useAnchorNav';
 import { useImageReveal, useRevealOnScroll } from '@/hooks/animations';
 
 export default function FeaturedProject() {
@@ -27,7 +26,7 @@ export default function FeaturedProject() {
         />
 
         <div data-img-reveal className="group relative mt-16 block overflow-hidden rounded-2xl">
-          <div className="relative aspect-[16/9] overflow-hidden lg:aspect-[21/9]">
+          <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[16/9] lg:aspect-[21/9]">
             <img
               src={featured.cover}
               alt={featured.gallery[0]?.alt || featured.title}
@@ -35,7 +34,7 @@ export default function FeaturedProject() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
           </div>
-          <div className="absolute bottom-0 left-0 right-0 p-8 lg:p-12">
+          <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-8 lg:p-12">
             <p className="eyebrow mb-3 flex items-center gap-3 text-accent">
               <span className="inline-block h-px w-8 bg-current" />
               Indira Gandhi International Airport
@@ -45,15 +44,15 @@ export default function FeaturedProject() {
               <MapPin className="h-4 w-4" />
               {featured.location}
             </p>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-paper/60">{featured.description}</p>
+            <p className="mt-3 max-w-xl text-xs leading-relaxed text-paper/60 sm:text-sm">{featured.description}</p>
           </div>
-          <div className="absolute right-8 top-8 flex h-14 w-14 items-center justify-center rounded-lg bg-accent text-paper transition-transform duration-300 group-hover:rotate-45 lg:right-12 lg:top-12">
+          <div className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-lg bg-accent text-paper transition-transform duration-300 group-hover:rotate-45 sm:right-8 sm:top-8 sm:h-14 sm:w-14 lg:right-12 lg:top-12">
             <ArrowUpRight className="h-6 w-6" />
           </div>
         </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {gallery.map((img, i) => (
+        <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-6 md:grid-cols-2">
+          {gallery.map((img) => (
             <div key={img.src} data-img-reveal className="overflow-hidden rounded-xl">
               <img
                 src={img.src}
