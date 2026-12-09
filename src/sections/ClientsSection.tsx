@@ -15,9 +15,9 @@ export default function ClientsSection() {
           <div data-reveal>
             <p className="eyebrow mb-4 flex items-center gap-3 text-accent-600">
               <span className="inline-block h-px w-10 bg-current" />
-              Trusted Relationships
+              Our Clients
             </p>
-            <h2 className="font-display text-display-md text-ink">CLIENTS & ORGANISATIONS.</h2>
+            <h2 className="font-display text-display-md text-ink">BUILT THROUGH WORK AND RELATIONSHIPS.</h2>
           </div>
           <Link data-reveal to="/clients" className="text-sm font-semibold text-ink/60 transition-colors hover:text-accent">
             View all clients
@@ -46,7 +46,8 @@ export default function ClientsSection() {
           ))}
         </div>
         <p data-reveal className="mt-6 text-xs text-ink/40">
-          Client relationships shown reflect project work executed. Logos displayed only where provided and verified.
+          Client relationships shown reflect project work undertaken. Further client references are added as they
+          are confirmed.
         </p>
       </div>
     </section>

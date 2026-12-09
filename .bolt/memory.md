@@ -2,42 +2,43 @@
 
 ## Product intent & audience
 
-- Bespoke editorial corporate website for **Kashyap Cooling Point**, a commercial HVAC engineering company in Delhi NCR.
-- Core story: engineering expertise + real project execution; **IGI Airport installation** is the flagship case study and central credibility anchor.
-- Audience: commercial/enterprise clients evaluating HVAC contractors (VRV/VRF, ducting, mechanical rooms, commercial A/C infrastructure).
-- Pages: Home, About, Services (6 services), Projects archive (category filters) + individual project details, Clients, Contact (live map, enquiry form, WhatsApp), 404.
-- Functional enquiry flow is a hard requirement: real submission → database, with loading/success/error states; no simulated success.
+- Bespoke editorial corporate website for **Kashyap Cooling Point**, a **proprietor-led** commercial HVAC installation business in Delhi NCR (small experienced team, real project execution — not a large corporation).
+- Final design principle: "Small business. Professional execution. Genuine project experience." — sell quality of work, not organizational size.
+- Audience: prospective commercial clients evaluating HVAC contractors (VRV/VRF, centralized A/C, ventilation, commissioning, maintenance).
+- Pages: Home, About (short: intro + 3-point approach + project experience), Services (5 services), Projects archive + IGI Airport detail page, Clients, Contact (enquiry form, WhatsApp, map), 404.
+- Functional enquiry flow is a hard requirement: real submission → database, loading/success/error states; no simulated success. No auth, accounts, admin dashboards, or payments.
 
 ## Brand personality & voice
 
-- Premium design-agency feel for an established engineering firm: expertise, reliability, technical capability, commercial credibility.
-- Hero tagline used: "Engineering Comfort. Powering Infrastructure."
-- Editorial, non-templated layouts; varied section compositions, no repeated card grid pattern.
-- Never fabricate company facts, clients, or project credentials — only IGI Airport is verified so far; stats show "--" until confirmed.
+- Premium design-agency feel; professional, clear, confident, approachable, technically informed, concise. Avoid corporate bloat, marketing repetition, exaggerated claims.
+- Hero tagline: "Engineering Comfort. Powering Infrastructure."
+- Never fabricate: founding year, founder bio, qualifications, certifications, years of experience, client names, project dates/budgets/capacities, equipment brands, specs, statistics, testimonials, endorsements, partnerships, or affiliations. Working at IGI Airport ≠ official partner of the airport operator.
+- Unknown info stays as clearly identifiable placeholders; if proprietor's name/background arrives later, add a small personal intro to About.
 
 ## Visual design & UX direction
 
-- **Industrial-luxury palette** with alternating light and dark sections; cinematic full-screen homepage hero.
-- Numbered services list with hover image previews; capabilities section; statistics band; clients grid; enquiry call-out footer.
-- IGI Airport page: immersive case study with image gallery + lightbox.
-- **GSAP + ScrollTrigger is the primary animation engine**: hero typography entrance, staggered reveals, image mask/reveal, subtle parallax, animated stats, hover zoom, nav transitions, smooth scroll, gallery interactions. Framer Motion only for small UI interactions.
-- Animation constraints: no scroll hijacking, no excessive motion, respect `prefers-reduced-motion`, cleanup ScrollTriggers/listeners on route changes, mobile-optimized, site must remain beautiful with animations disabled.
-- Assets in `public/assets/{logo,hero,projects,services,clients}`; real company photos only — no AI images posing as real installations; use clearly named placeholders until photos arrive; lazy-load below-the-fold; smart object-fit/position.
-- Responsive: desktop-strongest experience, mobile keeps the same identity (not compressed desktop); no horizontal overflow; touch-friendly.
+- **Industrial-luxury palette**, alternating light/dark sections, cinematic full-screen hero; editorial, varied layouts — no repeated card grids, no fake scrolling logo wall.
+- Numbered services list with hover image previews; clients shown as clean grid of verified organizations only.
+- IGI Airport: immersive case study with gallery + lightbox; featured prominently in Projects.
+- **GSAP + ScrollTrigger is the primary animation engine** (hero typography, staggered reveals, image masks, parallax, animated stats, hover zoom, nav transitions, smooth scroll). Framer Motion only for small UI interactions. Constraints: no scroll hijacking, respect `prefers-reduced-motion`, cleanup ScrollTriggers/listeners on route change, mobile-optimized, site must hold up with animations disabled.
+- Assets in `public/assets/{logo,hero,projects,services,clients}`; real installation photos only (prioritized: IGI Airport, VRV/VRF units, indoor/outdoor units, ducting, ventilation, equipment rooms); no AI images posing as real work; no stock when real photos exist; lazy-load below fold; smart object-fit.
+- Responsive: desktop-strongest, mobile keeps identity, no horizontal overflow, touch-friendly.
 
 ## Decisions, constraints & rationale
 
-- Frontend: vite-react (JSX, Tailwind, lucide-react icons, `@/` alias per `.bolt/prompt`); frontend/backend separated; standalone Express + MongoDB Atlas + Nodemailer API in `backend/` for self-hosting with validation, sanitization, rate limiting, email notifications, error handling; no auth/accounts.
-- Enquiry DB client currently uses **Supabase from the frontend** — env vars must be `VITE_`-prefixed (Vite requirement) or explicitly mapped in Vite config; Supabase client is **lazily initialized at submit-time**, not at startup, so missing credentials degrade to a form error instead of crashing the app.
-- No secrets in frontend-bundled code; keep credentials in env vars.
-- SEO: semantic HTML, heading hierarchy, per-page titles/descriptions, Open Graph, alt text, sitemap, robots.txt, lazy loading; target keywords like "commercial HVAC contractor Delhi NCR", "VRV/VRF installation" — no keyword stuffing.
-- Placeholder data (phone, email, WhatsApp, stats, client list, stock photos) must be swapped with real values; README documents replacement locations.
-- Execution discipline: build incrementally by phase, don't regenerate working components, verify enquiry flow + main journeys before completion.
+- Stack: vite-react (JSX, Tailwind, lucide-react, `@/` alias per `.bolt/prompt`); no new UI/icon dependencies; keep existing design system, routing, and working components — refinement task, not regeneration.
+- Backend mandated by user: **Node/Express + MongoDB Atlas + Mongoose + Nodemailer** in `backend/`; **Supabase/PostgreSQL explicitly prohibited**. Flow: POST `/api/enquiries` → validate → store → email notification → success/error response. Must include validation, rate limiting, spam protection, CORS restrictions, env vars, error handling.
+- Existing frontend still saves enquiries via Supabase (lazily initialized at submit-time, `VITE_`-prefixed env vars) — needs migration to the Express API to comply.
+- No secrets in frontend-bundled code.
+- SEO: semantic HTML, heading hierarchy, per-page titles/descriptions, Open Graph, alt text, sitemap, robots.txt, lazy loading; keywords like "commercial HVAC contractor Delhi NCR", "VRV/VRF installation" — no stuffing.
+- Services page: 5 concise services (VRV/VRF, Centralized A/C, Installation & Commissioning, Ventilation, Maintenance only if actually offered), each with title, short description, real photo, optional applications, enquiry CTA. Only claim services confirmed as offered.
+- Projects entries: name/description, location, category (only supported ones: Commercial / Industrial / Airport-Infrastructure), real photos, short factual description. Few verified projects → display them beautifully, no artificial filler.
+- README documents placeholder replacement locations; build incrementally, verify enquiry flow + main journeys before completion.
 
 ## Open questions & assumptions
 
-- Real contact details (phone, email, WhatsApp) and domain (for canonical URLs) not yet provided.
-- Company statistics, full verified client list, and remaining project credentials pending confirmation.
-- Real installation photographs not yet supplied — stock placeholders in use; prioritized shots: IGI Airport, VRV/VRF outdoor units, indoor installs, mechanical rooms, ducting/ventilation, commercial infrastructure.
-- Tension to resolve: original spec calls for Express backend as the enquiry pipeline, but current working implementation saves enquiries via Supabase from the frontend — confirm whether to keep Supabase or migrate to the self-hosted Express + MongoDB API for production.
-- Email notification address and Nodemailer/SMTP credentials still to be configured.
+- Real contact details (phone, email, WhatsApp) and domain (canonical URLs) not yet provided.
+- Real installation photographs pending — stock placeholders in use.
+- Verified clients: only IGI Airport project work confirmed; Clients page states more will be added as confirmed. Remaining project credentials pending.
+- Maintenance service offering unconfirmed.
+- Pending work: migrate enquiry persistence from frontend Supabase to the Express + MongoDB Atlas API; configure Nodemailer/SMTP credentials and notification email address.

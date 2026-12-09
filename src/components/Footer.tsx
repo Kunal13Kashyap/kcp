@@ -70,7 +70,7 @@ export default function Footer() {
             to="/contact"
             className="group inline-flex items-center gap-2 text-sm font-semibold text-paper transition-colors hover:text-accent"
           >
-            Let&apos;s engineer your next project
+            Have an HVAC project in mind?
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>

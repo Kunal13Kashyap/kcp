@@ -11,7 +11,7 @@ export default function FeaturedProjects() {
   useImageReveal(ref);
 
   const featured = projects.find((p) => p.featured)!;
-  const others = projects.filter((p) => !p.featured).slice(0, 3);
+  const others = projects.filter((p) => !p.featured).slice(0, 2);
 
   return (
     <section ref={ref} className="bg-paper py-section">
@@ -45,13 +45,14 @@ export default function FeaturedProjects() {
             <div className="absolute bottom-0 left-0 right-0 p-8 lg:p-12">
               <p className="eyebrow mb-3 flex items-center gap-3 text-accent">
                 <span className="inline-block h-px w-8 bg-current" />
-                Featured Infrastructure Project
+                Featured Project
               </p>
               <h3 className="font-display text-display-md font-extrabold text-paper">{featured.title}</h3>
               <p className="mt-2 flex items-center gap-2 text-sm text-paper/70">
                 <MapPin className="h-4 w-4" />
                 {featured.location}
               </p>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-paper/60">{featured.scope}</p>
             </div>
             <div className="absolute right-8 top-8 flex h-14 w-14 items-center justify-center rounded-lg bg-accent text-paper transition-transform duration-300 group-hover:rotate-45 lg:right-12 lg:top-12">
               <ArrowUpRight className="h-6 w-6" />
@@ -59,7 +60,7 @@ export default function FeaturedProjects() {
           </Link>
         </div>
 
-        <div className="mt-8 grid gap-8 md:grid-cols-3">
+                <div className="mt-8 grid gap-8 md:grid-cols-2">
           {others.map((project) => (
             <Link key={project.slug} to={`/projects/${project.slug}`} className="group block" data-reveal>
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl">

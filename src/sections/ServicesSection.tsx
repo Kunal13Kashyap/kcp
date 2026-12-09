@@ -19,10 +19,10 @@ export default function ServicesSection() {
           <div>
             <p data-reveal className="eyebrow mb-5 flex items-center gap-3 text-accent">
               <span className="inline-block h-px w-10 bg-current" />
-              Technical Expertise
+              Our Services
             </p>
             <h2 data-reveal className="font-display text-display-lg text-paper">
-              WHAT WE ENGINEER <span className="text-accent">& INSTALL.</span>
+              HVAC SOLUTIONS FOR <span className="text-accent">COMMERCIAL SPACES.</span>
             </h2>
           </div>
           <Link data-reveal to="/services" className="group inline-flex items-center gap-2 text-sm font-semibold text-paper/70 transition-colors hover:text-accent">

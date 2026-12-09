@@ -55,8 +55,8 @@ export default function Hero() {
         </h1>
         <div className="mt-8 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <p data-hero-el className="max-w-xl text-lg leading-relaxed text-paper/70">
-            Delivering reliable HVAC engineering and installation solutions for demanding commercial and
-            infrastructure environments.
+            Commercial HVAC installation and air conditioning solutions, backed by hands-on project experience
+            and a commitment to quality execution.
           </p>
           <div data-hero-el className="flex flex-wrap gap-4">
             <Link to="/projects" className="btn-primary group">

@@ -26,13 +26,14 @@ export default function IntroSection() {
               }
             />
             <p data-reveal className="mt-8 max-w-xl text-lg leading-relaxed text-ink/70">
-              Kashyap Cooling Point is an HVAC engineering and installation company based in Delhi NCR. We
-              specialise in commercial and industrial air conditioning — VRV / VRF systems, centralized plants and
-              ventilation — executed to the standards demanded by infrastructure-scale projects.
+              Kashyap Cooling Point is a proprietor-led HVAC engineering and installation business based in
+              Delhi NCR. We undertake commercial and industrial air conditioning work, including VRV / VRF
+              systems, centralized air conditioning and ventilation installations.
             </p>
             <p data-reveal className="mt-5 max-w-xl leading-relaxed text-ink/60">
-              Our project experience includes works at Indira Gandhi International Airport, New Delhi — an
-              environment where engineering precision, safety and coordination are tested every single day.
+              Our work includes projects at Indira Gandhi International Airport, New Delhi, along with other
+              commercial installations. We focus on understanding project requirements, practical execution and
+              delivering reliable HVAC installation work.
             </p>
             <div data-reveal className="mt-10">
               <Link to="/about" className="btn-outline-dark group">

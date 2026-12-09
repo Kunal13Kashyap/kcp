@@ -28,10 +28,10 @@ export default function EnquiryCTA() {
             Start a Conversation
           </p>
           <h2 data-reveal className="font-display text-display-lg font-extrabold text-paper">
-            LET&apos;S ENGINEER YOUR <span className="text-accent">NEXT PROJECT.</span>
+            HAVE AN HVAC PROJECT <span className="text-accent">IN MIND?</span>
           </h2>
           <p data-reveal className="mt-6 text-lg leading-relaxed text-paper/70">
-            Have a commercial HVAC requirement? Let&apos;s discuss your project.
+            Get in touch to discuss your commercial HVAC installation requirements.
           </p>
           <div data-reveal className="mt-10 flex flex-wrap gap-4">
             <Link to="/contact" className="btn-primary group">
