@@ -1,15 +1,15 @@
-import { Link } from 'react-router-dom';
+import { useAnchorNav } from '@/hooks/useAnchorNav';
 import { ArrowUpRight, Mail, Phone, MapPin } from 'lucide-react';
 import { company } from '@/data/company';
 import { services } from '@/data/services';
 
 const navLinks = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-  { to: '/services', label: 'Services' },
-  { to: '/projects', label: 'Projects' },
-  { to: '/clients', label: 'Clients' },
-  { to: '/contact', label: 'Contact' },
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'services', label: 'Services' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'clients', label: 'Clients' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 export default function Footer() {
@@ -39,10 +39,10 @@ export default function Footer() {
             <h3 className="eyebrow text-paper/40">Navigate</h3>
             <ul className="mt-5 space-y-3">
               {navLinks.map((link) => (
-                <li key={link.to}>
-                  <Link to={link.to} className="text-paper/70 transition-colors hover:text-accent">
+                <li key={link.id}>
+                  <a href={`#${link.id}`} className="text-paper/70 transition-colors hover:text-accent">
                     {link.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -53,9 +53,9 @@ export default function Footer() {
             <ul className="mt-5 space-y-3">
               {services.map((service) => (
                 <li key={service.id}>
-                  <Link to={`/services#${service.id}`} className="text-paper/70 transition-colors hover:text-accent">
+                  <a href="#services" className="text-paper/70 transition-colors hover:text-accent">
                     {service.title}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -66,13 +66,13 @@ export default function Footer() {
           <p className="text-xs text-paper/40">
             © {new Date().getFullYear()} {company.name}. All rights reserved.
           </p>
-          <Link
-            to="/contact"
+          <a
+            href="#contact"
             className="group inline-flex items-center gap-2 text-sm font-semibold text-paper transition-colors hover:text-accent"
           >
             Have an HVAC project in mind?
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
+          </a>
         </div>
       </div>
     </footer>

@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowRight, MoveDown } from 'lucide-react';
 import { gsap, prefersReducedMotion } from '@/hooks/animations';
+import { useAnchorNav } from '@/hooks/useAnchorNav';
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
+  const { scrollTo } = useAnchorNav();
 
   useEffect(() => {
     const el = ref.current;
@@ -23,7 +24,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section ref={ref} className="relative flex min-h-[92vh] items-end overflow-hidden bg-ink">
+    <section ref={ref} id="home" className="relative flex min-h-[92vh] items-end overflow-hidden bg-ink">
       <div data-hero-img className="absolute inset-0 will-change-transform">
         <img
           src="https://images.pexels.com/photos/2464420/pexels-photo-2464420.jpeg?auto=compress&cs=tinysrgb&w=1920"
@@ -59,13 +60,13 @@ export default function Hero() {
             and a commitment to quality execution.
           </p>
           <div data-hero-el className="flex flex-wrap gap-4">
-            <Link to="/projects" className="btn-primary group">
+            <a href="#projects" onClick={(e) => scrollTo(e, 'projects')} className="btn-primary group">
               Explore Our Projects
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-            <Link to="/contact" className="btn-outline-light">
+            </a>
+            <a href="#contact" onClick={(e) => scrollTo(e, 'contact')} className="btn-outline-light">
               Discuss Your Project
-            </Link>
+            </a>
           </div>
         </div>
 

@@ -1,19 +1,20 @@
 import { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Plus, ArrowRight } from 'lucide-react';
 import { services } from '@/data/services';
 import { useImageReveal, useRevealOnScroll } from '@/hooks/animations';
+import { useAnchorNav } from '@/hooks/useAnchorNav';
 
 export default function ServicesSection() {
   const ref = useRef<HTMLElement>(null);
   const [active, setActive] = useState<string | null>(null);
+  const { scrollTo } = useAnchorNav();
   useRevealOnScroll(ref);
   useImageReveal(ref);
 
   const activeService = services.find((s) => s.id === active);
 
   return (
-    <section ref={ref} className="bg-slate-dark py-section">
+    <section ref={ref} id="services" className="scroll-mt-20 bg-slate-dark py-section">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
@@ -25,10 +26,15 @@ export default function ServicesSection() {
               HVAC SOLUTIONS FOR <span className="text-accent">COMMERCIAL SPACES.</span>
             </h2>
           </div>
-          <Link data-reveal to="/services" className="group inline-flex items-center gap-2 text-sm font-semibold text-paper/70 transition-colors hover:text-accent">
-            All Services
+          <a
+            data-reveal
+            href="#contact"
+            onClick={(e) => scrollTo(e, 'contact')}
+            className="group inline-flex items-center gap-2 text-sm font-semibold text-paper/70 transition-colors hover:text-accent"
+          >
+            Enquire About Services
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Link>
+          </a>
         </div>
 
         <div className="mt-16 border-t border-paper/10">
@@ -40,8 +46,9 @@ export default function ServicesSection() {
               onMouseEnter={() => setActive(service.id)}
               onMouseLeave={() => setActive(null)}
             >
-              <Link
-                to={`/services#${service.id}`}
+              <a
+                href="#contact"
+                onClick={(e) => scrollTo(e, 'contact')}
                 className="flex items-center justify-between gap-6 py-8 transition-all duration-300 lg:py-10"
               >
                 <div className="flex items-baseline gap-6 lg:gap-10">
@@ -61,7 +68,7 @@ export default function ServicesSection() {
                     <Plus className="h-5 w-5 transition-transform duration-300 group-hover:rotate-45" />
                   </span>
                 </div>
-              </Link>
+              </a>
             </div>
           ))}
         </div>

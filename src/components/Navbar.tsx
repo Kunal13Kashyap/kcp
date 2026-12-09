@@ -1,34 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import type { MouseEvent } from 'react';
 import { gsap, prefersReducedMotion } from '@/hooks/animations';
+import { useAnchorNav } from '@/hooks/useAnchorNav';
 import { company } from '@/data/company';
-
-const navLinks = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-  { to: '/services', label: 'Services' },
-  { to: '/projects', label: 'Projects' },
-  { to: '/clients', label: 'Clients' },
-  { to: '/contact', label: 'Contact' },
-];
-
-function Wordmark({ dark }: { dark?: boolean }) {
-  return (
-    <Link to="/" className={`group flex items-baseline gap-2 ${dark ? 'text-ink' : 'text-paper'}`}>
-      <span className="font-display text-lg font-extrabold leading-none tracking-tight">
-        KASHYAP
-      </span>
-      <span className="font-display text-lg leading-none tracking-tight opacity-70">COOLING POINT</span>
-      <span className="ml-1 h-1.5 w-1.5 rounded-full bg-accent transition-transform duration-300 group-hover:scale-150" />
-    </Link>
-  );
-}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const { anchors, active, setActive, scrollTo } = useAnchorNav();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -36,6 +16,24 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    const sections = anchors
+      .map(({ id }) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [setActive, anchors]);
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -56,6 +54,11 @@ export default function Navbar() {
     return () => ctx.revert();
   }, [open]);
 
+  const handleClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    scrollTo(event, id);
+    setOpen(false);
+  };
+
   return (
     <>
       <header
@@ -64,26 +67,42 @@ export default function Navbar() {
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-10">
-          <Wordmark />
+          <a
+            href="#home"
+            onClick={(e) => handleClick(e, 'home')}
+            className="group flex items-baseline gap-2 text-paper"
+          >
+            <span className="font-display text-lg font-extrabold leading-none tracking-tight">KASHYAP</span>
+            <span className="font-display text-lg leading-none tracking-tight opacity-70">COOLING POINT</span>
+            <span className="ml-1 h-1.5 w-1.5 rounded-full bg-accent transition-transform duration-300 group-hover:scale-150" />
+          </a>
+
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.to}
-                {...link}
-                isActive={
-                  link.to === '/' ? window.location.pathname === '/' : window.location.pathname.startsWith(link.to)
-                }
-              />
+            {anchors.map((link) => (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                onClick={(e) => handleClick(e, link.id)}
+                className={`relative text-sm font-medium text-paper/80 transition-colors duration-300 hover:text-paper ${
+                  active === link.id ? '!text-paper' : ''
+                }`}
+              >
+                {link.label}
+                <span
+                  className={`absolute -bottom-1.5 left-0 h-px bg-accent transition-all duration-300 ${
+                    active === link.id ? 'w-full' : 'w-0'
+                  }`}
+                />
+              </a>
             ))}
           </nav>
+
           <div className="hidden lg:block">
-            <Link
-              to="/contact"
-              className="btn-primary !px-5 !py-2.5 !text-xs"
-            >
+            <a href="#contact" onClick={(e) => handleClick(e, 'contact')} className="btn-primary !px-5 !py-2.5 !text-xs">
               Enquire Now
-            </Link>
+            </a>
           </div>
+
           <button
             type="button"
             onClick={() => setOpen(!open)}
@@ -108,24 +127,24 @@ export default function Navbar() {
         }`}
       >
         <div className="flex flex-1 flex-col justify-center gap-2 px-8 pt-20">
-          {navLinks.map((link, i) => (
-            <div key={link.to} data-menu-item>
-              <Link
-                to={link.to}
-                onClick={() => setOpen(false)}
+          {anchors.map((link, i) => (
+            <div key={link.id} data-menu-item>
+              <a
+                href={`#${link.id}`}
+                onClick={(e) => handleClick(e, link.id)}
                 className="group flex items-baseline gap-4 border-b border-paper/10 py-4"
               >
                 <span className="text-xs font-semibold text-accent">0{i + 1}</span>
                 <span className="font-display text-4xl font-bold tracking-tight text-paper transition-colors group-hover:text-accent">
                   {link.label}
                 </span>
-              </Link>
+              </a>
             </div>
           ))}
           <div data-menu-item className="mt-8">
-            <Link to="/contact" onClick={() => setOpen(false)} className="btn-primary w-full justify-center">
-              Discuss Your Project
-            </Link>
+            <a href="#contact" onClick={(e) => handleClick(e, 'contact')} className="btn-primary w-full justify-center">
+              Enquire Now
+            </a>
           </div>
           <div data-menu-item className="mt-8 text-sm text-slate-grey">
             {company.phone} · {company.email}
@@ -133,23 +152,5 @@ export default function Navbar() {
         </div>
       </div>
     </>
-  );
-}
-
-function NavLink({ to, label, isActive }: { to: string; label: string; isActive: boolean }) {
-  return (
-    <Link
-      to={to}
-      className={`relative text-sm font-medium text-paper/80 transition-colors duration-300 hover:text-paper ${
-        isActive ? '!text-paper' : ''
-      }`}
-    >
-      {label}
-      <span
-        className={`absolute -bottom-1.5 left-0 h-px bg-accent transition-all duration-300 ${
-          isActive ? 'w-full' : 'w-0'
-        }`}
-      />
-    </Link>
   );
 }

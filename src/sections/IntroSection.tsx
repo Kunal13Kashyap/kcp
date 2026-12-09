@@ -1,17 +1,18 @@
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import SectionHeader from '@/components/SectionHeader';
 import { useImageReveal, useParallax, useRevealOnScroll } from '@/hooks/animations';
+import { useAnchorNav } from '@/hooks/useAnchorNav';
 
 export default function IntroSection() {
   const ref = useRef<HTMLElement>(null);
+  const { scrollTo } = useAnchorNav();
   useRevealOnScroll(ref);
   useImageReveal(ref);
   useParallax(ref);
 
   return (
-    <section ref={ref} className="bg-paper py-section">
+    <section ref={ref} id="about" className="scroll-mt-20 bg-paper py-section">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
@@ -36,10 +37,10 @@ export default function IntroSection() {
               delivering reliable HVAC installation work.
             </p>
             <div data-reveal className="mt-10">
-              <Link to="/about" className="btn-outline-dark group">
-                About Us
+              <a href="#services" onClick={(e) => scrollTo(e, 'services')} className="btn-outline-dark group">
+                Explore Our Work
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
+              </a>
             </div>
           </div>
 
