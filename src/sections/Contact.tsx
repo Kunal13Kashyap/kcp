@@ -22,7 +22,7 @@ export default function Contact() {
           description="Get in touch to discuss your commercial air conditioning or HVAC installation requirements."
         />
 
-        <div className="mt-10 grid gap-10 sm:mt-14 sm:gap-14 lg:grid-cols-12">
+        <div className="mt-14 grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="space-y-6">
               <div className="flex gap-4">
@@ -81,7 +81,7 @@ export default function Contact() {
           </div>
 
           <div className="lg:col-span-8">
-            <div className="rounded-2xl border border-ink/10 bg-paper-light p-5 sm:p-8 lg:p-12">
+            <div className="rounded-2xl border border-ink/10 bg-paper-light p-8 lg:p-12">
               <h3 className="font-display text-display-sm text-ink">Project Enquiry Form</h3>
               <p className="mt-2 text-ink/50">Fields marked with * are required.</p>
               <div className="mt-8">

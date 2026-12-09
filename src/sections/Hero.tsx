@@ -24,7 +24,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section ref={ref} id="home" className="relative flex min-h-[100svh] items-end overflow-hidden bg-ink lg:min-h-[92vh]">
+    <section ref={ref} id="home" className="relative flex min-h-[92vh] items-end overflow-hidden bg-ink">
       <div data-hero-img className="absolute inset-0 will-change-transform">
         <img
           src="https://images.pexels.com/photos/2464420/pexels-photo-2464420.jpeg?auto=compress&cs=tinysrgb&w=1920"
@@ -37,7 +37,7 @@ export default function Hero() {
         className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/30"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-12 pt-32 sm:px-6 sm:pb-20 sm:pt-40 lg:px-10 lg:pb-28">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 pt-40 lg:px-10 lg:pb-28">
         <p data-hero-el className="eyebrow mb-6 flex items-center gap-3 text-accent">
           <span className="inline-block h-px w-10 bg-accent" />
           HVAC Engineering · Delhi NCR, India
@@ -70,7 +70,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div data-hero-el className="mt-10 flex items-center gap-3 text-xs uppercase tracking-eyebrow text-paper/40 sm:mt-16">
+        <div data-hero-el className="mt-16 flex items-center gap-3 text-xs uppercase tracking-eyebrow text-paper/40">
           <MoveDown className="h-4 w-4 animate-bounce" />
           Scroll
         </div>

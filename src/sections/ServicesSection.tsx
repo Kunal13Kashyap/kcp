@@ -37,7 +37,7 @@ export default function ServicesSection() {
           </a>
         </div>
 
-        <div className="mt-10 border-t border-paper/10 sm:mt-16">
+        <div className="mt-16 border-t border-paper/10">
           {services.map((service) => (
             <div
               key={service.id}
@@ -49,20 +49,20 @@ export default function ServicesSection() {
               <a
                 href="#contact"
                 onClick={(e) => scrollTo(e, 'contact')}
-                className="flex items-center justify-between gap-3 py-6 transition-all duration-300 sm:gap-6 sm:py-8 lg:py-10"
+                className="flex items-center justify-between gap-6 py-8 transition-all duration-300 lg:py-10"
               >
-                <div className="flex min-w-0 flex-1 items-baseline gap-3 sm:gap-6 lg:gap-10">
-                  <span className="shrink-0 text-xs font-semibold text-accent">{service.index}</span>
-                  <div className="min-w-0">
-                    <h3 className="font-display text-xl font-bold tracking-tight text-paper transition-colors duration-300 group-hover:text-accent sm:text-2xl lg:text-4xl">
+                <div className="flex items-baseline gap-6 lg:gap-10">
+                  <span className="text-xs font-semibold text-accent">{service.index}</span>
+                  <div>
+                    <h3 className="font-display text-2xl font-bold tracking-tight text-paper transition-colors duration-300 group-hover:text-accent lg:text-4xl">
                       {service.title}
                     </h3>
-                    <p className="mt-2 max-w-lg text-sm leading-relaxed text-paper/50 md:hidden">
+                    <p className="mt-2 max-w-lg text-sm text-paper/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100 lg:hidden lg:group-hover:opacity-100">
                       {service.short}
                     </p>
                   </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-3 sm:gap-6">
+                <div className="flex items-center gap-6">
                   <span className="hidden max-w-xs text-right text-sm text-paper/50 md:block">{service.short}</span>
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-paper/20 text-paper transition-all duration-300 group-hover:border-accent group-hover:bg-accent">
                     <Plus className="h-5 w-5 transition-transform duration-300 group-hover:rotate-45" />

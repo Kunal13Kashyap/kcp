@@ -33,9 +33,9 @@ export default function WhyUs() {
           </h2>
         </div>
 
-        <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-paper/10 bg-paper/10 sm:mt-14 md:grid-cols-3">
+        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-paper/10 bg-paper/10 md:grid-cols-3">
           {points.map((point, i) => (
-            <div key={point.title} data-reveal className="bg-ink p-6 sm:p-8 lg:p-10">
+            <div key={point.title} data-reveal className="bg-ink p-8 lg:p-10">
               <span className="font-display text-sm font-bold text-accent">0{i + 1}</span>
               <h3 className="mt-4 font-display text-xl font-bold text-paper">{point.title}</h3>
               <p className="mt-3 leading-relaxed text-paper/60">{point.text}</p>
