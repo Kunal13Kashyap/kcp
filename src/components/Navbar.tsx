@@ -72,6 +72,11 @@ export default function Navbar() {
             onClick={(e) => handleClick(e, 'home')}
             className="group flex items-baseline gap-2 text-paper"
           >
+            <img
+              src="/assets/logo/logo.png"
+              alt="Kashyap Cooling Point logo"
+              className="h-10 w-auto object-contain"
+            />
             <span className="font-display text-lg font-extrabold leading-none tracking-tight">KASHYAP</span>
             <span className="font-display text-lg leading-none tracking-tight opacity-70">COOLING POINT</span>
             <span className="ml-1 h-1.5 w-1.5 rounded-full bg-accent transition-transform duration-300 group-hover:scale-150" />

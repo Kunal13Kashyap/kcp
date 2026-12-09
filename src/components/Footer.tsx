@@ -1,4 +1,3 @@
-import { useAnchorNav } from '@/hooks/useAnchorNav';
 import { ArrowUpRight, Mail, Phone, MapPin } from 'lucide-react';
 import { company } from '@/data/company';
 import { services } from '@/data/services';
@@ -18,8 +17,15 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <div className="font-display text-2xl font-extrabold tracking-tight">
-              KASHYAP <span className="text-accent">COOLING POINT</span>
+            <div className="flex items-center gap-4">
+              <img
+                src="/assets/logo/logo.png"
+                alt="Kashyap Cooling Point logo"
+                className="h-16 w-auto object-contain"
+              />
+              <div className="font-display text-2xl font-extrabold tracking-tight">
+                KASHYAP <span className="text-accent">COOLING POINT</span>
+              </div>
             </div>
             <p className="mt-5 max-w-md leading-relaxed text-paper/60">{company.intro}</p>
             <div className="mt-8 space-y-3 text-sm">
