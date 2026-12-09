@@ -45,12 +45,12 @@ export default function Hero() {
         <h1 className="font-display text-display-xl font-extrabold text-paper">
           <span className="block overflow-hidden">
             <span data-hero-line className="block">
-              ENGINEERING COMFORT.
+              ENGINEERING COMFORT
             </span>
           </span>
           <span className="block overflow-hidden">
             <span data-hero-line className="block text-accent">
-              POWERING INFRASTRUCTURE.
+              POWERING INFRASTRUCTURE
             </span>
           </span>
         </h1>
